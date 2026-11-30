@@ -105,6 +105,9 @@ describe("installation copy payload", () => {
     expect(html).not.toContain("安装介绍");
     expect(html).toContain('href="./contact.html"');
     expect(html).toContain('href="https://www.workbuddy.cn/events/invite?inviteCode=rozclpaflg2w"');
+    expect(html).toContain("DSH");
+    expect(html).toContain("完全开源");
+    expect(html).toContain("clients/cursor.svg");
   });
 
   it("keeps the hero focused on installation, an Agent download link and author contact", () => {
