@@ -52,11 +52,11 @@ MCP 和工具的能力说明单独维护在 [`mcp-tools-overview.md`](mcp-tools-
 
 ```text
 工具介绍：标题 → 简短说明 → 蓝色能力词    推荐的客户端
-                                       Codex / WorkBuddy / Kimi Work
+                                       DSH / Cursor / Codex / WorkBuddy / Kimi Work
                                        什么是 Agent？
 ```
 
-客户端只显示文字名称。当前推荐项为 Codex、WorkBuddy、Kimi Work，不使用图标、兼容性徽章或额外英文小字。
+客户端显示 16px 单色图标与文字名称。当前推荐项为 DSH、Cursor、Codex、WorkBuddy、Kimi Work；DSH 带“完全开源”徽标，其他客户端按其许可，不使用兼容性徽章或额外英文小字。
 
 入口条使用深色背景和蓝色边线，保持页面的暗色视觉基调。关键词使用蓝色粗体，其他正文保持易读；不为了塞入一行而缩小文字，也不再单列大块“安装介绍”。
 

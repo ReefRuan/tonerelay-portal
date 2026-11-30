@@ -43,10 +43,19 @@ const heroByLanguage = {
   en: readHero(experienceIntroductionEnglish),
 };
 
-const agents: { name: string; href?: string }[] = [
-  { name: "Codex" },
-  { name: "WorkBuddy", href: WORKBUDDY_INVITE_URL },
-  { name: "Kimi Work" },
+type AgentOption = {
+  name: string;
+  icon: string;
+  href?: string;
+  badge?: { zh: string; en: string };
+};
+
+const agents: AgentOption[] = [
+  { name: "DSH", icon: `${import.meta.env.BASE_URL}clients/dsh.svg`, badge: { zh: "完全开源", en: "Fully open source" } },
+  { name: "Cursor", icon: `${import.meta.env.BASE_URL}clients/cursor.svg` },
+  { name: "Codex", icon: `${import.meta.env.BASE_URL}clients/codex.svg` },
+  { name: "WorkBuddy", icon: `${import.meta.env.BASE_URL}clients/workbuddy.svg`, href: WORKBUDDY_INVITE_URL },
+  { name: "Kimi Work", icon: `${import.meta.env.BASE_URL}clients/kimi-work.svg` },
 ];
 
 // Both the copy payload and the accordion use the same standalone FAQ document.
@@ -231,14 +240,24 @@ function AgentStrip({ onExplain, onCopyInstall }: {
       <div className="agent-picker">
         <span className="agent-list-label">{t("推荐的客户端", "Recommended clients")}</span>
         <div className="agent-list" aria-label={t("推荐的客户端", "Recommended clients")}>
-          {agents.map((agent) => agent.href ? (
-            <a className="agent-chip agent-chip-link" href={agent.href} target="_blank" rel="noopener noreferrer" key={agent.name}>
-              <strong>{agent.name}</strong><Icon name="external" />
-            </a>
-          ) : (
-            <div className="agent-chip" key={agent.name}><strong>{agent.name}</strong></div>
-          ))}
+          {agents.map((agent) => {
+            const badge = agent.badge ? t(agent.badge.zh, agent.badge.en) : "";
+            const content = <>
+              <img className="agent-chip-icon" src={agent.icon} alt="" width={16} height={16} />
+              <strong>{agent.name}</strong>
+              {badge && <span className="agent-chip-badge">{badge}</span>}
+            </>;
+            const title = badge ? `${agent.name} · ${badge}` : agent.name;
+            return agent.href ? (
+              <a className="agent-chip agent-chip-link" href={agent.href} target="_blank" rel="noopener noreferrer" key={agent.name} title={title}>
+                {content}<Icon name="external" />
+              </a>
+            ) : (
+              <div className="agent-chip" key={agent.name} title={title}>{content}</div>
+            );
+          })}
         </div>
+        <p className="agent-list-note">{t("DSH 完全开源；其他客户端按其许可。", "DSH is fully open source; other clients keep their own licenses.")}</p>
         <button className="agent-help-link" onClick={onExplain}>{t("什么是 Agent？", "What is an Agent?")}</button>
       </div>
     </section>

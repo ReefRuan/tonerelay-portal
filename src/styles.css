@@ -2528,10 +2528,37 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  gap: 8px;
   border: 1px solid rgba(160, 183, 205, 0.2);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.agent-chip-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  object-fit: contain;
+  opacity: 0.95;
+}
+
+.agent-chip-badge {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid rgba(121, 179, 255, 0.45);
+  border-radius: 999px;
+  color: #a9cfff;
+  font: 9px/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.agent-list-note {
+  margin: -2px 0 0;
+  color: #8fa0b0;
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .agent-chip-link { gap: 8px; color: inherit; text-decoration: none; cursor: pointer; }
