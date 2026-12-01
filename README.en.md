@@ -54,9 +54,9 @@ Once ToneRelay is connected, your Agent can read the current photo and folder pr
 
 <sub>The image above comes from Portal’s conversational editing showcase. Its Lightroom and Agent conversation images come from the author’s earlier real workflow; the editing was not rerun for this documentation update. [More real workflow images and image sources](public/experience/SOURCES.md). The Agent determines the editing direction, while ToneRelay executes changes and retrieves results. Not every photo can achieve the same result in one step.</sub>
 
-## 0.8.0.0 update
+## 0.8.1.0 update
 
-Continue ordinary edits on the same working virtual copy and protect named copies from writes. Chat previews and final results remain available, while internal iteration, batch inspection and scoring avoid extra image-delivery copies. Update Runtime, MCP and the Lightroom plug-in together; see the [FAQ](docs/faq.en.md). The tool overview image below retains its original snapshot version.
+Continue ordinary edits on the same working virtual copy. Set write protection explicitly by copy UUID to preserve versions you want to keep. Chat previews and final results remain available, while internal iteration, batch inspection and scoring avoid extra display files. Update Runtime, MCP and the Lightroom plug-in together. See the [FAQ](docs/faq.en.md#how-does-0810-handle-repeated-edits-and-previews). The tool overview image below retains its original snapshot version.
 
 ## From one photo to a whole set
 
