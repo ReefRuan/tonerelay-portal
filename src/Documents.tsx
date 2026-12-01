@@ -47,11 +47,10 @@ type AgentOption = {
   name: string;
   icon: string;
   href?: string;
-  badge?: { zh: string; en: string };
 };
 
 const agents: AgentOption[] = [
-  { name: "DSH", icon: `${import.meta.env.BASE_URL}clients/dsh.svg`, badge: { zh: "完全开源", en: "Fully open source" } },
+  { name: "DSH", icon: `${import.meta.env.BASE_URL}clients/dsh.svg` },
   { name: "Cursor", icon: `${import.meta.env.BASE_URL}clients/cursor.svg` },
   { name: "Codex", icon: `${import.meta.env.BASE_URL}clients/codex.svg` },
   { name: "WorkBuddy", icon: `${import.meta.env.BASE_URL}clients/workbuddy.svg`, href: WORKBUDDY_INVITE_URL },
@@ -142,7 +141,7 @@ export function AgentHelpDialog({ onClose, onDownloadQr }: { onClose: () => void
         </div>
         <div className="agent-dialog-body">
           <span className="eyebrow">{t("第一次使用？从这里开始", "New here? Start with the basics")}</span>
-          <h2 id="agent-dialog-title">{t("什么是 Agent？", "What is an Agent?")}</h2>
+          <h2 id="agent-dialog-title">{t("什么是 Agent 客户端？", "What is an Agent client?")}</h2>
           <p className="agent-dialog-lead">{t("Agent 是能听懂要求、调用工具做事的 AI 助手。ToneRelay 不是 Agent，而是让 Agent 操作 Lightroom 的本地工具。", "An Agent is an AI assistant that understands requests and uses tools to act on them. ToneRelay is not an Agent; it is a local tool that lets an Agent work with Lightroom.")}</p>
           <p className="agent-model-tip">{t("建议选择能看图的模型", "Choose a model that can understand images")}</p>
           <figure className="agent-architecture" aria-label={t("Agent、ToneRelay MCP、Lightroom 插件与 Lightroom Classic 的连接", "Connections between the Agent, ToneRelay MCP, Lightroom plugin, and Lightroom Classic")}>
@@ -241,24 +240,21 @@ function AgentStrip({ onExplain, onCopyInstall }: {
         <span className="agent-list-label">{t("推荐的客户端", "Recommended clients")}</span>
         <div className="agent-list" aria-label={t("推荐的客户端", "Recommended clients")}>
           {agents.map((agent) => {
-            const badge = agent.badge ? t(agent.badge.zh, agent.badge.en) : "";
             const content = <>
               <img className="agent-chip-icon" src={agent.icon} alt="" width={16} height={16} />
               <strong>{agent.name}</strong>
-              {badge && <span className="agent-chip-badge">{badge}</span>}
             </>;
-            const title = badge ? `${agent.name} · ${badge}` : agent.name;
             return agent.href ? (
-              <a className="agent-chip agent-chip-link" href={agent.href} target="_blank" rel="noopener noreferrer" key={agent.name} title={title}>
+              <a className="agent-chip agent-chip-link" href={agent.href} target="_blank" rel="noopener noreferrer" key={agent.name} title={agent.name}>
                 {content}<Icon name="external" />
               </a>
             ) : (
-              <div className="agent-chip" key={agent.name} title={title}>{content}</div>
+              <div className="agent-chip" key={agent.name} title={agent.name}>{content}</div>
             );
           })}
         </div>
-        <p className="agent-list-note">{t("DSH 完全开源；其他客户端按其许可。", "DSH is fully open source; other clients keep their own licenses.")}</p>
-        <button className="agent-help-link" onClick={onExplain}>{t("什么是 Agent？", "What is an Agent?")}</button>
+        <p className="agent-list-note">{t("本 MCP 完全开源", "This MCP is fully open source")}</p>
+        <button className="agent-help-link" onClick={onExplain}>{t("什么是 Agent 客户端？", "What is an Agent client?")}</button>
       </div>
     </section>
   );

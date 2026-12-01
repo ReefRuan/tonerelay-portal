@@ -106,7 +106,7 @@ describe("installation copy payload", () => {
     expect(html).toContain('href="./contact.html"');
     expect(html).toContain('href="https://www.workbuddy.cn/events/invite?inviteCode=rozclpaflg2w"');
     expect(html).toContain("DSH");
-    expect(html).toContain("完全开源");
+    expect(html).toContain("本 MCP 完全开源");
     expect(html).toContain("clients/cursor.svg");
   });
 
@@ -125,7 +125,7 @@ describe("installation copy payload", () => {
 
   it("places the QR download action in the Agent explanation instead of the hero", () => {
     const html = renderToStaticMarkup(createElement(AgentHelpDialog, { onClose: () => {}, onDownloadQr: () => {} }));
-    expect(html).toContain('id="agent-dialog-title">什么是 Agent？</h2>');
+    expect(html).toContain('id="agent-dialog-title">什么是 Agent 客户端？</h2>');
     expect(html).toContain('aria-haspopup="dialog">二维码下载</button>');
     expect(html).toContain('href="https://www.workbuddy.cn/events/invite?inviteCode=rozclpaflg2w"');
   });
