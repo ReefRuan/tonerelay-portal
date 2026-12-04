@@ -528,7 +528,6 @@ export default function App() {
               </a>
             ) : null}
           </div>
-          <p className="intro-skill-tip">{t("安装本 MCP 后，Agent 可根据下方 Skill 自主修图，也可通过对话调整至你喜欢的风格。", "After installing this MCP, an agent can edit using the skills below and refine the style through conversation.")}</p>
         </section>
 
         <section className="catalog-browse" aria-label={t("风格与效果画廊", "Style and effects gallery")}>
@@ -544,6 +543,7 @@ export default function App() {
                 <Icon name="filter" /><span>{t("筛选", "Filter")}</span>
               </button>
             </div>
+            <p className="catalog-skill-tip">{t("安装本 MCP 后，Agent 可根据这些 Skill 自主修图，也可通过对话调整至你喜欢的风格。", "After installing this MCP, an agent can edit using these skills and refine the style through conversation.")}</p>
           </div>
 
           {filteredPresets.length ? (

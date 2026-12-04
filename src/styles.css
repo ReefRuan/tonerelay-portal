@@ -656,13 +656,6 @@ html[lang="en"] .agent-strip h1 { overflow-wrap: anywhere; }
   margin-top: 21px;
 }
 
-.intro > .intro-skill-tip {
-  margin-top: 14px;
-  color: #83b7f7;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
 .intro-cta {
   min-height: 44px;
   display: inline-flex;
@@ -732,7 +725,7 @@ html[lang="en"] .agent-strip h1 { overflow-wrap: anywhere; }
 .catalog-browse {
   padding-top: clamp(22px, 2.6vw, 36px);
   border-top: 1px solid rgba(121, 179, 255, 0.1);
-  background: #10161d;
+  background: rgba(16, 22, 29, 0.56);
 }
 
 .catalog-heading {
@@ -761,6 +754,17 @@ html[lang="en"] .agent-strip h1 { overflow-wrap: anywhere; }
   color: var(--muted);
   font: 10px/1.8 var(--mono);
   letter-spacing: 0.12em;
+}
+
+.catalog-heading .catalog-skill-tip {
+  grid-column: 1 / -1;
+  margin-top: -12px;
+  color: #83b7f7;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-align: left;
 }
 
 .catalog-tools {
@@ -1906,6 +1910,7 @@ kbd {
   .catalog-heading { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
   .catalog-heading .catalog-rule { display: none; }
   .catalog-heading p { font-size: 9px; }
+  .catalog-heading .catalog-skill-tip { margin-top: 0; font-size: 12px; }
   .catalog-tools p { display: none; }
   .catalog-tools { gap: 7px; }
   .catalog-tools button { min-height: 38px; padding: 0 9px; }
