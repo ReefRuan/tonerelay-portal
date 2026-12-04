@@ -588,7 +588,7 @@ export default function App() {
                       <span className="card-open-label">{t("查看详情 →", "Details →")}</span>
                     </button>
                     {preset.downloadUrl && <button type="button" className="card-copy" aria-label={t(`复制${preset.name}下载链接`, `Copy ${preset.name} download link`)} onClick={() => void copyValue(preset.downloadUrl!, t(`已复制「${preset.name}」下载链接`, `Copied ${preset.name} download link`))}>
-                      <Icon name="copy" />{t("一键复制下载链接", "Copy download link")}
+                      <Icon name="copy" />{t("复制下载链接", "Copy download link")}
                     </button>}
                   </motion.div>
                 );
