@@ -2887,7 +2887,9 @@ kbd {
   }
   .page-experience .site-header-actions > .header-action-group:first-child { grid-area: privacy; }
   .page-experience .site-header-actions > .header-action-group:nth-child(2) { grid-area: install; }
-  .page-experience .header-star-group { grid-area: stars; }
+  .page-experience .header-star-group { grid-area: stars; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
+  .page-experience .header-star-group .header-action { min-width: 0; width: 100%; font-size: 11px; }
+  .page-experience .install-start-hint { display: none; }
   .page-experience .header-panel {
     top: calc(var(--experience-header-height) + 8px);
     max-height: calc(100vh - var(--experience-header-height) - 20px);
