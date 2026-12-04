@@ -565,9 +565,9 @@ export default function App() {
                     <span className="photo-frame">
                       <FilmCompare preset={preset} eager={index < 5} />
                       <span className="photo-shade" />
-                      <span className={`release-badge ${preset.photoCredit ? "is-third-party" : "is-beta"}`}>
+                      {!preset.skillPackage && <span className={`release-badge ${preset.photoCredit ? "is-third-party" : "is-beta"}`}>
                         {presetBadgeLabel(preset)}
-                      </span>
+                      </span>}
                       <span className="card-number">{preset.number}</span>
                       <span className="selection-mark"><Icon name="check" /></span>
                     </span>
@@ -845,7 +845,7 @@ export default function App() {
                     <img src={selectedPreset.image} alt="" />
                     <span>
                       <strong>{detailOpen ? t("正在查看 · ", "Viewing · ") : t("已选择 · ", "Selected · ")}{selectedPreset.name}</strong>
-                      <small>{selectedPreset.en} · {presetBadgeLabel(selectedPreset)} · {selectedPreset.version}</small>
+                      <small>{selectedPreset.en}{!selectedPreset.skillPackage && ` · ${presetBadgeLabel(selectedPreset)}`} · {selectedPreset.version}</small>
                     </span>
                   </div>
                 ) : (
