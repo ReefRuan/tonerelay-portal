@@ -50,6 +50,7 @@ export type Preset = {
   packageUrl?: string;
   loadStyleMarkdown?: () => Promise<string>;
   loadSourcesMarkdown?: () => Promise<string>;
+  skillPackage?: boolean;
 };
 
 const portalDetail = (id: string) =>
@@ -103,7 +104,7 @@ const effectPackageDirectory = (id: string) =>
 const effectPackageDownload = (id: string, version: string, linksOnly = false) =>
   `https://github.com/ReefRuan/tonerelay-portal/raw/refs/heads/main/style-packs/downloads/${id}-v${version}${linksOnly ? "-links" : ""}.zip`;
 
-const effectCover = (title: string, subtitle: string, status: string, colors: [string, string, string]) => {
+const effectCover = (title: string, subtitle: string, status: string, colors: [string, string, string], label = "效果包") => {
   const [dark, middle, light] = colors;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${dark}"/><stop offset=".6" stop-color="${middle}"/><stop offset="1" stop-color="${light}"/></linearGradient></defs>
@@ -112,7 +113,7 @@ const effectCover = (title: string, subtitle: string, status: string, colors: [s
     <circle cx="450" cy="520" r="230" fill="none" stroke="white" stroke-opacity=".58" stroke-width="3"/>
     <circle cx="450" cy="520" r="135" fill="none" stroke="white" stroke-opacity=".32" stroke-width="3"/>
     <circle cx="450" cy="520" r="9" fill="white"/>
-    <text x="90" y="105" fill="white" font-family="sans-serif" font-size="24" letter-spacing="7">效果包 · ${status}</text>
+    <text x="90" y="105" fill="white" font-family="sans-serif" font-size="24" letter-spacing="7">${label} · ${status}</text>
     <text x="90" y="940" fill="white" font-family="serif" font-size="64">${title}</text>
     <text x="90" y="994" fill="white" fill-opacity=".75" font-family="monospace" font-size="20" letter-spacing="5">${subtitle}</text>
   </svg>`;
@@ -120,6 +121,22 @@ const effectCover = (title: string, subtitle: string, status: string, colors: [s
 };
 
 export const presets: Preset[] = [
+  ...([
+    ["film-400h-original", "400H", "温和连贯的中上调，保留暖光、冷影与干净中性。", "#354348", "#91a095", "#e0c7bd"],
+    ["film-800z-original", "800Z", "抬起暗部、收住白端，保留暖材料与冷色环境的分离。", "#243d42", "#838669", "#d3ae83"],
+    ["film-160ns-original", "160NS", "中调与阴影偏青绿，保留受光暖材料和场景亮度。", "#2d4845", "#8d9c87", "#dbd1b5"],
+    ["film-ilford-hp5", "ILFORD HP5", "黑白灰阶中保留中间调与暗部的层次。", "#222222", "#777777", "#d5d5d5"],
+    ["film-general-a-soft-clear", "柔和轻透", "保留天空和水的冷色，暗部柔和可读。", "#344a57", "#90a8a5", "#ebd2b5"],
+    ["film-general-b-dense-separation", "浓郁分色", "冷暖分离、保留中性材料与暗部密度。", "#283c42", "#7d826b", "#cfaa82"],
+  ] as const).map(([id, name, description, dark, middle, light], index): Preset => ({
+    id, name, en: name, version: "2026-12-04", category: id === "film-ilford-hp5" ? "黑白" : "胶片",
+    image: effectCover(name, "FILM SKILL", "候选", [dark, middle, light], "胶片 Skill"), references: [], ratio: "4 / 5",
+    description, note: "Skill 完整包包含正文与相对路径参考图；交给 Agent 使用。",
+    tags: ["Film Skill", "Lightroom"], palette: [dark, middle, light], link: portalDetail(id),
+    number: `S0${index + 1}`, release: "候选", availability: "公开预览", skillPackage: true,
+    downloadUrl: `https://reefruan.github.io/tonerelay-portal/film-skills/${id}-20261204.zip`,
+    loadStyleMarkdown: () => import(`./film-skills/${id}.md?raw`).then((module) => module.default),
+  })),
   {
     id: "skin-tone-adaptive-fidelity",
     name: "自适应肤色保护",
