@@ -22,6 +22,8 @@ import { Documents, ARTICLE_URL, getInstallPrompt, getUninstallPrompt, type Port
 
 import { copyText } from "./clipboard";
 import { ManualCopyDialog } from "./ManualCopyDialog";
+import { SkillInstallDialog } from "./SkillInstallDialog";
+import { buildSkillInstallPrompt } from "./skillInstallPrompt";
 import { HeaderHint, useOnboardingHints } from "./HeaderHints";
 import { InstallAction, PrivacyAction } from "./HeaderPanels";
 import { IntroSignature } from "./IntroSignature";
@@ -87,6 +89,19 @@ function PackageMarkdown({ title, fileName, loader, packageUrl, onCopy }: {
   </details>;
 }
 
+function FilmCompare({ preset, eager }: { preset: Preset; eager: boolean }) {
+  const { t } = useLanguage();
+  const [split, setSplit] = useState(50);
+  return <span className="film-compare" style={{ "--split": `${split}%` } as CSSProperties}>
+    <img src={preset.image} alt="" draggable={false} loading={eager ? "eager" : "lazy"} />
+    <span className="film-compare-before"><img src={preset.comparisonBefore} alt="" draggable={false} loading={eager ? "eager" : "lazy"} /></span>
+    <span className="film-compare-hint">{t("左右拖动对照", "Drag to compare")}</span>
+    <span className="film-compare-handle" aria-hidden="true"><span>‹ ›</span></span>
+    <input type="range" min="0" max="100" value={split} onChange={(event) => setSplit(Number(event.target.value))}
+      aria-label={t(`${preset.name} 原图与修后对比`, `${preset.name} before and after comparison`)} />
+  </span>;
+}
+
 export default function App() {
   const { language, t } = useLanguage();
   const presets = useMemo(() => visiblePresets.map((preset) => localizePreset(preset, language)), [language]);
@@ -110,6 +125,7 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState("");
   const [manualCopy, setManualCopy] = useState<string | null>(null);
+  const [skillInstallOpen, setSkillInstallOpen] = useState(false);
   const [page, setPage] = useState<PortalPage>(initialPage);
   const cardRefs = useRef(new Map<string, HTMLButtonElement>());
   const detailPanelRef = useRef<HTMLElement | null>(null);
@@ -314,6 +330,11 @@ export default function App() {
     }
   }, [selectedPreset, copyValue, t]);
 
+  const copyAllSkills = useCallback(async () => {
+    const prompt = buildSkillInstallPrompt(visiblePresets, language);
+    if (await copyValue(prompt, t("安装提示已复制", "Installation prompt copied"))) setSkillInstallOpen(true);
+  }, [copyValue, language, t]);
+
   const copyInstallPrompt = useCallback(() => copyValue(getInstallPrompt(language), t("已复制安装与更新提示词和 FAQ，发给 Agent 继续", "Copied install/update prompt and FAQ. Send them to your Agent.")), [copyValue, language, t]);
   const copyUninstallPrompt = useCallback(() => copyValue(getUninstallPrompt(language), t("已复制卸载提示词，发给 Agent 核对并卸载", "Copied uninstallation prompt. Send it to your agent to verify and uninstall.")), [copyValue, language, t]);
 
@@ -397,7 +418,7 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (page !== "gallery" || manualCopy !== null || event.defaultPrevented || event.isComposing) return;
+      if (page !== "gallery" || manualCopy !== null || skillInstallOpen || event.defaultPrevented || event.isComposing) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target instanceof Element ? event.target : null;
       if (target?.closest(".generation-gallery")) return;
@@ -457,7 +478,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [closeDetail, copyLink, detailOpen, dockMode, manualCopy, moveSelection, openController, openDetail, page, selectedPreset]);
+  }, [closeDetail, copyLink, detailOpen, dockMode, manualCopy, moveSelection, openController, openDetail, page, selectedPreset, skillInstallOpen]);
 
   return (
     <div className={`app-shell page-${page} dock-${dockMode} ${detailBackdropActive ? "has-detail" : ""}`}>
@@ -507,16 +528,18 @@ export default function App() {
               </a>
             ) : null}
           </div>
+          <p className="intro-skill-tip">{t("安装本 MCP 后，Agent 可根据下方 Skill 自主修图，也可通过对话调整至你喜欢的风格。", "After installing this MCP, an agent can edit using the skills below and refine the style through conversation.")}</p>
         </section>
 
         <section className="catalog-browse" aria-label={t("风格与效果画廊", "Style and effects gallery")}>
           <div className="catalog-heading">
             <div>
-              <h2>{t("互联网蒸馏预设包skills Beta", "Internet-distilled preset pack skills Beta")}</h2>
+              <h2>{t("修图 Skill", "Photo editing skills")}</h2>
             </div>
             <div className="catalog-rule"><i /></div>
             <div className="catalog-tools">
               <p>{filteredPresets.length}{t(" 项内容", " items")}</p>
+              <button type="button" className="install-all-skills" onClick={() => void copyAllSkills()}><Icon name="copy" /><span>{t("安装全部", "Install all")}</span></button>
               <button type="button" onClick={() => setDockMode((mode) => mode === "expanded" ? "normal" : "expanded")} aria-label={t("筛选内容", "Filter items")} aria-expanded={dockMode === "expanded"} aria-controls="preset-filter-panel">
                 <Icon name="filter" /><span>{t("筛选", "Filter")}</span>
               </button>
@@ -524,34 +547,23 @@ export default function App() {
           </div>
 
           {filteredPresets.length ? (
-            <section className="preset-grid" aria-label={t("风格与效果列表", "Styles and effects")}>
+            <section className="preset-grid" aria-label={t("修图 Skill 列表", "Photo editing skills")}>
               {filteredPresets.map((preset, index) => {
                 const selected = dockMode !== "collapsed" && preset.id === selectedPreset?.id;
                 return (
-                  <motion.button
+                  <motion.div
                     layout
                     transition={{ layout: { duration: reducedMotion ? 0 : 0.18 } }}
                     key={preset.id}
-                    ref={(node) => {
-                      if (node) cardRefs.current.set(preset.id, node);
-                      else cardRefs.current.delete(preset.id);
-                    }}
                     className={`preset-card ${selected ? "is-selected" : ""}`}
                     style={
                       {
                         "--card-ratio": preset.ratio,
                       } as CSSProperties
                     }
-                    aria-label={t(`查看${preset.kind === "effect" ? "效果包" : "风格模板"}详情：${preset.name}`, `View ${preset.kind === "effect" ? "effect pack" : "style"} details: ${preset.name}`)}
-                    onClick={() => openDetail(preset)}
                   >
                     <span className="photo-frame">
-                      <img
-                        src={preset.image}
-                        alt=""
-                        loading={index < 5 ? "eager" : "lazy"}
-                        draggable={false}
-                      />
+                      <FilmCompare preset={preset} eager={index < 5} />
                       <span className="photo-shade" />
                       <span className={`release-badge ${preset.photoCredit ? "is-third-party" : "is-beta"}`}>
                         {presetBadgeLabel(preset)}
@@ -559,7 +571,10 @@ export default function App() {
                       <span className="card-number">{preset.number}</span>
                       <span className="selection-mark"><Icon name="check" /></span>
                     </span>
-                    <span className="card-caption">
+                    <button type="button" className="card-caption card-open" ref={(node) => {
+                      if (node) cardRefs.current.set(preset.id, node);
+                      else cardRefs.current.delete(preset.id);
+                    }} onClick={() => openDetail(preset)} aria-label={t(`查看${preset.name}详情`, `View ${preset.name} details`)}>
                       <span>
                         <strong>{preset.name}</strong>
                         <small>{preset.en}</small>
@@ -570,8 +585,12 @@ export default function App() {
                         </span>
                         <span className="card-version">{preset.version}</span>
                       </span>
-                    </span>
-                  </motion.button>
+                      <span className="card-open-label">{t("查看详情 →", "Details →")}</span>
+                    </button>
+                    {preset.downloadUrl && <button type="button" className="card-copy" aria-label={t(`复制${preset.name}下载链接`, `Copy ${preset.name} download link`)} onClick={() => void copyValue(preset.downloadUrl!, t(`已复制「${preset.name}」下载链接`, `Copied ${preset.name} download link`))}>
+                      <Icon name="copy" />{t("一键复制下载链接", "Copy download link")}
+                    </button>}
+                  </motion.div>
                 );
               })}
             </section>
@@ -776,7 +795,7 @@ export default function App() {
                     {categories.map((item) => (
                       <button
                         key={item}
-                        className={`${category === item ? "is-active" : ""} ${item === "效果" ? "is-effect" : ""}`}
+                        className={category === item ? "is-active" : ""}
                         onClick={() => setCategory(item)}
                       >
                         {categoryLabel(item, language)}
@@ -858,6 +877,7 @@ export default function App() {
 
       <AnimatePresence>
         {manualCopy !== null && <ManualCopyDialog value={manualCopy} onClose={() => setManualCopy(null)} />}
+        {skillInstallOpen && <SkillInstallDialog onClose={() => setSkillInstallOpen(false)} />}
         {toast && (
           <motion.div
             className="toast"
