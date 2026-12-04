@@ -125,7 +125,7 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState("");
   const [manualCopy, setManualCopy] = useState<string | null>(null);
-  const [skillInstallOpen, setSkillInstallOpen] = useState(false);
+  const [skillInstall, setSkillInstall] = useState<{ skillName?: string } | null>(null);
   const [page, setPage] = useState<PortalPage>(initialPage);
   const cardRefs = useRef(new Map<string, HTMLButtonElement>());
   const detailPanelRef = useRef<HTMLElement | null>(null);
@@ -314,6 +314,7 @@ export default function App() {
       ];
       if (await copyValue(lines.join("\n"), t(backup ? `已复制「${selectedPreset.name}」下载地址（主源 + 国内备用）` : `已复制「${selectedPreset.name}」下载地址`, `Copied ${selectedPreset.name} download link${backup ? "s (primary + China mirror)" : ""}`))) {
         setCopied(true);
+        if (selectedPreset.skillPackage) setSkillInstall({ skillName: selectedPreset.name });
         window.setTimeout(() => setCopied(false), 1600);
       }
       return;
@@ -332,7 +333,7 @@ export default function App() {
 
   const copyAllSkills = useCallback(async () => {
     const prompt = buildSkillInstallPrompt(visiblePresets, language);
-    if (await copyValue(prompt, t("安装提示已复制", "Installation prompt copied"))) setSkillInstallOpen(true);
+    if (await copyValue(prompt, t("安装提示已复制", "Installation prompt copied"))) setSkillInstall({});
   }, [copyValue, language, t]);
 
   const copyInstallPrompt = useCallback(() => copyValue(getInstallPrompt(language), t("已复制安装与更新提示词和 FAQ，发给 Agent 继续", "Copied install/update prompt and FAQ. Send them to your Agent.")), [copyValue, language, t]);
@@ -418,7 +419,7 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (page !== "gallery" || manualCopy !== null || skillInstallOpen || event.defaultPrevented || event.isComposing) return;
+      if (page !== "gallery" || manualCopy !== null || skillInstall !== null || event.defaultPrevented || event.isComposing) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target instanceof Element ? event.target : null;
       if (target?.closest(".generation-gallery")) return;
@@ -478,7 +479,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [closeDetail, copyLink, detailOpen, dockMode, manualCopy, moveSelection, openController, openDetail, page, selectedPreset, skillInstallOpen]);
+  }, [closeDetail, copyLink, detailOpen, dockMode, manualCopy, moveSelection, openController, openDetail, page, selectedPreset, skillInstall]);
 
   return (
     <div className={`app-shell page-${page} dock-${dockMode} ${detailBackdropActive ? "has-detail" : ""}`}>
@@ -543,7 +544,7 @@ export default function App() {
                 <Icon name="filter" /><span>{t("筛选", "Filter")}</span>
               </button>
             </div>
-            <p className="catalog-skill-tip">{t("安装本 MCP 后，Agent 可根据这些 Skill 自主修图，也可通过对话调整至你喜欢的风格。", "After installing this MCP, an agent can edit using these skills and refine the style through conversation.")}</p>
+            <p className="catalog-skill-tip">{t("安装 Skill 后，Agent 可以通过这些 Skill 自主修图，也可通过对话调整至你喜欢的风格。", "After installing the Skills, your agent can edit photos autonomously and refine the style through conversation.")}</p>
           </div>
 
           {filteredPresets.length ? (
@@ -587,7 +588,7 @@ export default function App() {
                       </span>
                       <span className="card-open-label">{t("查看详情 →", "Details →")}</span>
                     </button>
-                    {preset.downloadUrl && <button type="button" className="card-copy" aria-label={t(`复制${preset.name}下载链接`, `Copy ${preset.name} download link`)} onClick={() => void copyValue(preset.downloadUrl!, t(`已复制「${preset.name}」下载链接`, `Copied ${preset.name} download link`))}>
+                    {preset.downloadUrl && <button type="button" className="card-copy" aria-label={t(`复制${preset.name}下载链接`, `Copy ${preset.name} download link`)} onClick={() => void copyValue(preset.downloadUrl!, t(`已复制「${preset.name}」下载链接`, `Copied ${preset.name} download link`)).then((success) => { if (success) setSkillInstall({ skillName: preset.name }); })}>
                       <Icon name="copy" />{t("复制下载链接", "Copy download link")}
                     </button>}
                   </motion.div>
@@ -877,7 +878,7 @@ export default function App() {
 
       <AnimatePresence>
         {manualCopy !== null && <ManualCopyDialog value={manualCopy} onClose={() => setManualCopy(null)} />}
-        {skillInstallOpen && <SkillInstallDialog onClose={() => setSkillInstallOpen(false)} />}
+        {skillInstall !== null && <SkillInstallDialog skillName={skillInstall.skillName} onClose={() => setSkillInstall(null)} />}
         {toast && (
           <motion.div
             className="toast"
