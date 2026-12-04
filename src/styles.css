@@ -797,12 +797,21 @@ html[lang="en"] .agent-strip h1 { overflow-wrap: anywhere; }
 .catalog-tools svg { width: 15px; height: 15px; }
 
 .install-all-skills:focus-visible { outline: 2px solid #83b7f7; outline-offset: 3px; }
-.skill-install-dialog { width: min(480px, calc(100% - 32px)); padding: 28px; border: 1px solid #5279a5; border-radius: 10px; background: #171f29; color: #e5edf6; box-shadow: 0 20px 60px #0009; }
-.skill-install-dialog::backdrop { background: #000a; }
-.skill-install-dialog h2 { margin: 0 0 16px; font-size: 22px; }
-.skill-install-dialog p { color: #c4d1de; font-size: 14px; line-height: 1.7; }
-.skill-install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
-.skill-install-actions a, .skill-install-actions button { padding: 9px 14px; border: 1px solid #6b91bb; border-radius: 5px; background: #223c57; color: #e4f1ff; text-decoration: none; cursor: pointer; font-size: 13px; }
+.skill-install-dialog { width: min(460px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: clamp(26px, 5vw, 38px); border: 1px solid #465d74; border-radius: 8px; background: #151e28; color: #edf4fc; box-shadow: 0 28px 90px #000b; }
+.skill-install-dialog::backdrop { background: #070b10c9; backdrop-filter: blur(4px); }
+.skill-install-kicker { display: flex; align-items: center; gap: 9px; color: #9dc7f4; font: 11px var(--mono); letter-spacing: .14em; }
+.skill-install-check { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid #6b9cc9; border-radius: 50%; letter-spacing: 0; }
+.skill-install-dialog h2 { margin: 20px 0 12px; font: 400 clamp(25px, 5vw, 31px)/1.25 var(--serif); }
+.skill-install-dialog p { color: #c4d1de; font-size: 13px; line-height: 1.8; }
+.skill-install-dialog .skill-install-lead { color: #e2eaf3; font-size: 15px; }
+.skill-install-note { margin-top: 22px; padding: 14px 16px; border-left: 2px solid #79aee7; background: #25354780; }
+.skill-install-note span { color: #93bde8; font: 10px var(--mono); letter-spacing: .08em; }
+.skill-install-note p { margin: 5px 0 0; }
+.skill-install-dialog .skill-install-star { margin: 23px 0 12px; color: #94a5b7; font-size: 12px; }
+.skill-install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.skill-install-actions a, .skill-install-actions button { padding: 9px 14px; border: 1px solid #506a86; border-radius: 4px; background: #233a53; color: #e4f1ff; text-decoration: none; cursor: pointer; font-size: 12px; }
+.skill-install-actions button { background: transparent; border-color: #425362; }
+.skill-install-actions a:hover, .skill-install-actions button:hover { border-color: #9cc5f3; }
 
 .catalog-rule {
   height: 1px;
