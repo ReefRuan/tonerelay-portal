@@ -134,8 +134,9 @@ export const presets: Preset[] = [
     description, note: "Skill 完整包包含正文与相对路径参考图；交给 Agent 使用。",
     tags: ["Film Skill", "Lightroom"], palette: [dark, middle, light], link: portalDetail(id),
     number: `S0${index + 1}`, release: "候选", availability: "公开预览", skillPackage: true,
-    downloadUrl: `https://reefruan.github.io/tonerelay-portal/film-skills/${id}-20261204.zip`,
+    downloadUrl: `https://reefruan.github.io/tonerelay-portal/film-skills/${id}-20261204-v2.zip`,
     loadStyleMarkdown: () => import(`./film-skills/${id}.md?raw`).then((module) => module.default),
+    loadSourcesMarkdown: () => import(`./film-skills/${id}-reference.md?raw`).then((module) => module.default),
   })),
   {
     id: "skin-tone-adaptive-fidelity",

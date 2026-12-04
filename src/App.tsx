@@ -704,7 +704,7 @@ export default function App() {
                 {selectedPreset.loadSourcesMarkdown && <PackageMarkdown
                   key={`${selectedPreset.id}-sources`}
                   title={t("来源与照片署名", "Sources and photo credits")}
-                  fileName="sources.md"
+                  fileName={selectedPreset.skillPackage ? "REFERENCE.md" : "sources.md"}
                   loader={selectedPreset.loadSourcesMarkdown}
                   packageUrl={selectedPreset.packageUrl}
                   onCopy={copyValue}
