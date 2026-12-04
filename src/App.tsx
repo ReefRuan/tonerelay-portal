@@ -662,7 +662,7 @@ export default function App() {
                     ))}
                   </div> : <div className="reference-pending">
                     <img src={selectedPreset.image} alt={t(`${selectedPreset.name} 封面`, `${selectedPreset.name} cover`)} />
-                    <span>{selectedPreset.photoLinks?.length ? t("照片由原站提供；下方有逐张直链和教程原页。本包不含照片文件。", "Photos are provided by their original sites. Individual links and tutorials are below; this pack contains no photo files.") : selectedPreset.sourceLinks?.length ? t("包内参考图尚未获公开发布许可；可在下方教程原页查看真实照片。", "Reference images are not cleared for redistribution. View the real photos on the tutorial sites below.") : t("参考图尚未发布", "Reference images are not yet published")}</span>
+                    <span>{selectedPreset.skillPackage ? t("参考图包含在完整 Skill 包中。", "Reference images are included in the complete Skill package.") : selectedPreset.photoLinks?.length ? t("照片由原站提供；下方有逐张直链和教程原页。本包不含照片文件。", "Photos are provided by their original sites. Individual links and tutorials are below; this pack contains no photo files.") : selectedPreset.sourceLinks?.length ? t("包内参考图尚未获公开发布许可；可在下方教程原页查看真实照片。", "Reference images are not cleared for redistribution. View the real photos on the tutorial sites below.") : t("参考图尚未发布", "Reference images are not yet published")}</span>
                   </div>}
                 </section>
                 {selectedPreset.kind === "effect" && <section className="effect-overview" aria-label={t("效果包说明", "Effect pack description")}>
@@ -696,7 +696,7 @@ export default function App() {
                 {selectedPreset.loadStyleMarkdown && <PackageMarkdown
                   key={`${selectedPreset.id}-prompt`}
                   title={selectedPreset.kind === "effect" ? t("效果提示词", "Effect prompt") : t("风格说明", "Style notes")}
-                  fileName={selectedPreset.kind === "effect" ? "effect.md" : "style.md"}
+                  fileName={selectedPreset.skillPackage ? "SKILL.md" : selectedPreset.kind === "effect" ? "effect.md" : "style.md"}
                   loader={selectedPreset.loadStyleMarkdown}
                   packageUrl={selectedPreset.packageUrl}
                   onCopy={copyValue}
