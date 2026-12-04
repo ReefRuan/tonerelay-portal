@@ -476,31 +476,10 @@ HP5 是 400 度胶片，颗粒**可见但不抢纹理**。这里不量化浓度�
 
 ---
 
-## 参考图
-
-![高原草地](refs/HYJ05547.jpg)
-![HYJ05621](refs/HYJ05621.jpg)
-![水边](refs/_DSC2018.jpg)
-![偏青的天空](refs/_DSC2711.jpg)
-![_DSC1813](refs/_DSC1813.jpg)
-![_DSC1933](refs/_DSC1933.jpg)
-![土路](refs/_DSC2667.jpg)
-![沙滩](refs/_DSC2962.jpg)
-![山岩](refs/_DSC3367.jpg)
-![雾林](refs/_DSC3623.jpg)
-![雪山](refs/_DSC3721.jpg)
-
-这些是同一组场景的黑白参考，用来看灰阶关系，不逐张抄一个高光上限。
-
 ## 边界
 
 没有同场景参考时，只能说关系成立，不能说贴近某一张。颗粒浓度除了有同尺度参考的画面，其余还没有测。不提供逐张滑块表。
 
-## 网络资料
+## 参考资料
 
-这些成片没有对应的未修原图，只用于观察黑白灰阶与高光关系，不拿来套成对参考的变化量表。来源见 [sources.md](refs/scanned/sources.md)。
-
-- [01-林间瀑布.jpg](refs/scanned/01-林间瀑布.jpg)
-- [02-阴云山野.jpg](refs/scanned/02-阴云山野.jpg)
-- [03-窗边室内.jpg](refs/scanned/03-窗边室内.jpg)
-- [04-瀑布水流.jpg](refs/scanned/04-瀑布水流.jpg)
+需要参考图片与来源时，阅读 [REFERENCE.md](REFERENCE.md)。
