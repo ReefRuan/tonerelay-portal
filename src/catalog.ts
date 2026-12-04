@@ -51,6 +51,7 @@ export type Preset = {
   loadStyleMarkdown?: () => Promise<string>;
   loadSourcesMarkdown?: () => Promise<string>;
   skillPackage?: boolean;
+  comparisonBefore?: string;
 };
 
 const portalDetail = (id: string) =>
@@ -130,7 +131,8 @@ export const presets: Preset[] = [
     ["film-general-b-dense-separation", "浓郁分色", "冷暖分离、保留中性材料与暗部密度。", "#283c42", "#7d826b", "#cfaa82"],
   ] as const).map(([id, name, description, dark, middle, light], index): Preset => ({
     id, name, en: name, version: "2026-12-04", category: id === "film-ilford-hp5" ? "黑白" : "胶片",
-    image: effectCover(name, "FILM SKILL", "候选", [dark, middle, light], "胶片 Skill"), references: [], ratio: "4 / 5",
+    image: `${import.meta.env.BASE_URL}film-comparisons/${id}.webp`,
+    comparisonBefore: `${import.meta.env.BASE_URL}film-comparisons/${["film-800z-original", "film-160ns-original", "film-general-a-soft-clear"].includes(id) ? "before-5364.webp" : "before.webp"}`, references: [], ratio: "3 / 2",
     description, note: "Skill 完整包包含正文与相对路径参考图；交给 Agent 使用。",
     tags: ["Film Skill", "Lightroom"], palette: [dark, middle, light], link: portalDetail(id),
     number: `S0${index + 1}`, release: "候选", availability: "公开预览", skillPackage: true,
@@ -518,9 +520,7 @@ export const presets: Preset[] = [
 // 保留旧 BETA 数据；当前展示正式风格与标明状态的效果候选。
 // Lead the public gallery with photographic style covers. Effect packages still
 // remain in the same catalog and appear after styles in the default view.
-export const visiblePresets = presets
-  .filter((preset) => preset.release !== "BETA")
-  .sort((left, right) => Number(left.category === "效果") - Number(right.category === "效果"));
+export const visiblePresets = presets.filter((preset) => preset.skillPackage);
 
-export const categories = ["全部", "胶片", "模拟", "黑白", "效果"] as const;
-export type Category = (typeof categories)[number];
+export const categories = ["全部", "胶片", "黑白"] as const;
+export type Category = (typeof categories)[number] | "模拟" | "效果";
