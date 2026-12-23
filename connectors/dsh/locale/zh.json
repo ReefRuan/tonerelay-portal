@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ToneRelay · Lightroom 修图与选片",
+    "description": "在 Lightroom Classic 里按构图选片、参考图仿色、画局部蒙版。需要先在 Mac 安装 ToneRelay，打开 Lightroom Classic 并授权目标目录。本插件只连接已有服务。"
+  }
+}

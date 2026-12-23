@@ -5,6 +5,7 @@
   "author": "Reef Ruan (@ReefRuan)",
   "license": "AGPL-3.0-only",
   "type": "module",
+  "dsh": { "bundles": ["connectors/dsh"] },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "node scripts/sync-install-prompts.mjs --check && tsc --noEmit -p tsconfig.app.json && vite build && node scripts/generate-seo-pages.mjs",

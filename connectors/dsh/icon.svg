@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="ToneRelay aperture">
+  <rect width="64" height="64" rx="14" fill="#111827"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#f3f4f6" stroke-width="3"/>
+  <path d="M32 14 L43 25 L39 41 L25 41 L21 25 Z" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.2" fill="#fbbf24"/>
+</svg>

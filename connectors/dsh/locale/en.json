@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ToneRelay · Lightroom photo culling and editing",
+    "description": "Shortlist photos, match reference colors and paint local masks in Lightroom Classic. Requires ToneRelay on macOS, a running Lightroom Classic instance and catalog access. Connects an existing installation."
+  }
+}

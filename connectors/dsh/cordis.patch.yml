@@ -1,0 +1,14 @@
+- insert:
+    - id: mcp-tonerelay-lightroom
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: tonerelay-lightroom
+        transport: stdio
+        command: !!js "process.env.HOME + '/Library/Application Support/ToneRelay/bin/tonerelay-mcp'"
+        args: []
+        startupTimeoutMs: 120000
+        toolCallTimeoutMs: 180000
+        failOnStartupError: false
+        env:
+          LR_XMP_MIMIC_CLIENT_LOCAL_IMAGES: '1'
+        maxInstructionBytes: 262144
