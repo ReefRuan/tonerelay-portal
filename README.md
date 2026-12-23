@@ -54,15 +54,41 @@ ToneRelay connects AI agents to Lightroom Classic through the Model Context Prot
 
 <sub>上图来自 Portal 的对话修图展示区；其中的 Lightroom 与 Agent 对话画面来自作者此前的实际工作流，并非为本次文档更新重新执行修图。[更多实际操作画面与图片来源](public/experience/SOURCES.md)。Agent 负责判断目标，ToneRelay 负责执行与回读；不是每张照片都能一键得到相同结果。</sub>
 
-## 0.8.1.0 更新
+## 局部光影与预览
 
-多轮修图默认接着同一张工作虚拟副本。按副本 UUID 设置显式保护，避免覆盖要保留的版本。对话看图与最终结果照常展示，内部迭代、批量看片和打分减少额外展示文件。更新时同步 Runtime、MCP 与 Lightroom 插件。详见 [FAQ](docs/faq.md#0810-怎样处理多轮修图和预览)，下方工具一览图片仍标明原快照版本。
+让 Agent 在 Lightroom 虚拟副本上画蒙版，在对话里看效果。画笔大小、羽化和流量都可以继续调整。可用功能以已安装的 MCP 版本为准，详见 [常见问题](docs/faq.md)。
 
 ## 从一张照片，到一整组照片
 
 52 个 MCP 工具，涵盖显影与色彩、编辑版本回读、图库批量操作、预览和导出。当前一览已同步公开 0.7.0 源码，包含批量导入、完整显影参数读取、版本差异比较与历史参数重放；具体可用工具以安装版本为准。
 
 [![ToneRelay MCP 工具一览：修图参数与回读、批量操作与导出、图片测量与对比](docs/assets/mcp-tools-overview/tools-list.zh.two-column.jpg)](docs/assets/mcp-tools-overview/tools-list.zh.two-column.jpg)
+
+## 把当前照片送到 PhotoCraft 或 Photoshop
+
+在 Lightroom Classic 里选好要继续修的那一版，把下面任一条提问发给能操作本机编辑器的 Agent。需要安装对应的桌面应用。
+
+### 推入 PhotoCraft，接着调曲线
+
+> 把当前虚拟副本按原尺寸送到 PhotoCraft。用 16 位 TIFF 保留这版调色和裁切，打开并核对尺寸后交给我。
+
+TIFF 保留渲染后的画面。如果想从原片重新调白平衡，可以换一种方式。
+
+> 在 PhotoCraft 打开这版对应的 RAW，把 Lightroom 调整另存为独立 XMP。检查参数是否载入，别覆盖已有的 XMP。
+
+必要时在 PhotoCraft 中手动载入设置。两个软件对同一份显影参数的呈现可能不同。
+
+### 推入 Photoshop，精修穿过彩窗的光
+
+> 把当前选片以原尺寸 16 位 TIFF 在 Photoshop 里打开。保留窗上的颜色和高光，先别替我修，我要自己加一层光。
+
+如果已经开始画光，下一次可以说“切回刚才带图层的 Photoshop 工程，保留未保存的修改，不要重新导出”。Agent 需要能核对本机文档。仅完成导出时，请先查看文件位置。
+
+### 回顾 Lightroom 里的版本
+
+> 把这张图已保存的修前、首调和末调并排放到回复里，标明 A、B、C。找不到的版本请告诉我。
+
+支持比较 1–9 张已保存的预览。外部工程里的改动需要另行保存并导入，才会出现在 Lightroom 里。
 
 ## 怎么开始
 
@@ -153,8 +179,8 @@ https://github.com/ReefRuan/tonerelay-lightroom-mcp
 https://gitee.com/ReefRuan/tonerelay-lightroom-mcp
 
 先只读检查：未安装则安装；已有较旧版本即使健康也更新到目标；版本与 commit 均相同且健康时只核验并接入，不重复安装。较新版本、开发版或来源不明时先报告差异，不静默降级。只有我明确要求“只接入客户端”或“不升级”时才跳过更新。
-核验公开仓库身份，通过官方 API 或 Git 解析 main，完整阅读所得提交根目录的 INSTALL-PROMPT.md、FAQ.md 和 INSTALL.md。源码附带旧提示词的提交号不能替换本次解析结果。本次已授权普通安装／更新步骤。将完整源码放入 ToneRelay 专用安装根目录，组件统一到该提交。已解析 GitHub main 时，备用源须提供同一提交；最初仅 Gitee 可达时解析其 main，并说明尚未核验 GitHub 的最新状态。
-保留照片、Catalog、数据、有效配置、访问模式、绑定、其他客户端条目和用户修改过的 Skill。完成必要授权及真实客户端的只读验收，报告实际运行版本与未验证项；不重放结果未知的写入。
+核验公开仓库身份，通过官方 API 或 Git 解析 main，使用所得提交根目录的 INSTALL-PROMPT.md、FAQ.md 和 INSTALL.md。执行一次完整提示词，FAQ 按症状查阅，不递归执行 README。源码附带旧提示词的提交号不能替换本次解析结果。本次已授权普通安装／更新步骤。将完整源码放入 ToneRelay 专用安装根目录，组件统一到该提交。已解析 GitHub main 时，备用源须提供同一提交；最初仅 Gitee 可达时解析其 main，并说明尚未核验 GitHub 的最新状态。
+保留照片、Catalog、数据、有效配置、访问模式、绑定、其他客户端条目和用户修改过的 Skill。连续完成必要授权及同一客户端新会话的只读验收。确认通过后只告知最新版本和新建对话即可使用，否则简报阻塞和下一步。不重放结果未知的写入。
 ```
 <!-- install-short-prompt:end -->
 

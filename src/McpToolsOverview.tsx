@@ -58,7 +58,7 @@ function Group({ group }: { group: ToolGroup }) {
 export function McpToolsOverview() {
   const { language, t } = useLanguage();
   const overview = toolOverviewByLanguage[language];
-  return <details className="workflow-tools-overview" open>
+  return <details className="workflow-tools-overview">
     <summary className="workflow-tools-toggle">
       {t("MCP 工具一览", "MCP tool directory")}
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m5 7.5 5 5 5-5" /></svg>

@@ -5,7 +5,7 @@ import promptDocument from "../docs/experience-card-prompts.md?raw";
 import promptDocumentEnglish from "../docs/experience-card-prompts.en.md?raw";
 import type { Language } from "./i18n";
 
-export const cardPromptIds = ["01", "02", "03-A", "03-B"] as const;
+export const cardPromptIds = ["01", "02", "03-A", "03-B", "03-C", "03-D", "04-A", "04-B", "04-C", "04-D", "05"] as const;
 export type CardPromptId = (typeof cardPromptIds)[number];
 
 function readCardPrompts(markdown: string): Record<CardPromptId, string> {

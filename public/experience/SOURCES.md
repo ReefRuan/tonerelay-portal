@@ -69,3 +69,7 @@ Portal 文件位于 [`docs/assets/`](../../docs/assets/)，MCP 文件位于[公�
 `public/brand/tonerelay-icon.svg` 是本轮新绘制的 ToneRelay 图标：白色 S 曲线、控制点与坐标轴端点圆圈，作者 Reef Ruan，采用 AGPL-3.0-only，不使用 Adobe 的 Lightroom 标志。
 
 `docs/assets/readme-portal-dialogue.jpg` 与 `readme-portal-dialogue.en.jpg` 分别从中文、英文体验页重新截图，保留新图标、导航及第 01 组对话修图展示。页面界面随语言切换，照片和真实对话图片仍为原始素材，没有翻译或改写图片中的内容，也没有重新执行修图。本轮只修改 Portal。
+
+### 画笔蒙版示意
+
+`brush-mask.svg` 用七条灰白曲线简化呈现一次 Lightroom 画笔实测中的部分发束和肩线轨迹。它只说明画笔位置与柔边过渡，灰度不代表 Lightroom 实际遮罩值。图中没有照片或生成式光效。

@@ -54,15 +54,41 @@ Once ToneRelay is connected, your Agent can read the current photo and folder pr
 
 <sub>The image above comes from Portal’s conversational editing showcase. Its Lightroom and Agent conversation images come from the author’s earlier real workflow; the editing was not rerun for this documentation update. [More real workflow images and image sources](public/experience/SOURCES.md). The Agent determines the editing direction, while ToneRelay executes changes and retrieves results. Not every photo can achieve the same result in one step.</sub>
 
-## 0.8.1.0 update
+## Local edits and previews
 
-Continue ordinary edits on the same working virtual copy. Set write protection explicitly by copy UUID to preserve versions you want to keep. Chat previews and final results remain available, while internal iteration, batch inspection and scoring avoid extra display files. Update Runtime, MCP and the Lightroom plug-in together. See the [FAQ](docs/faq.en.md#how-does-0810-handle-repeated-edits-and-previews). The tool overview image below retains its original snapshot version.
+Ask your agent to brush light onto a virtual copy, then review the result in chat. You can refine brush size, feather and flow in Lightroom. Available features depend on your installed MCP build. See the [FAQ](docs/faq.en.md).
 
 ## From one photo to a whole set
 
 52 MCP tools cover Develop and color controls, edit-version readback, batch Catalog operations, previews, and export. This directory matches the public 0.7.0 source, including batch import, full Develop settings readback, version comparison, and historical-parameter replay. Available tools depend on the installed version.
 
 [![ToneRelay MCP tool directory: Develop settings and readback, batch operations and export, image measurement and comparison](docs/assets/mcp-tools-overview/tools-list.en.two-column.jpg)](docs/assets/mcp-tools-overview/tools-list.en.two-column.jpg)
+
+## Continue in PhotoCraft or Photoshop
+
+Choose a version in Lightroom Classic. Send one of these requests to an agent with access to the desktop editor you have installed.
+
+### Send to PhotoCraft for a curves adjustment
+
+> Open the current virtual copy in PhotoCraft as a full-size 16-bit TIFF. Keep the grade and crop, check the image dimensions, then leave it for me to edit.
+
+The TIFF contains the rendered image. To revisit white balance from the original capture, try this instead.
+
+> Open the original RAW in PhotoCraft. Save this copy’s Lightroom edits to a separate XMP. Check whether the settings loaded and preserve any existing sidecar.
+
+Use Load Settings in PhotoCraft if needed. The two RAW engines may interpret the same settings differently.
+
+### Open in Photoshop to refine the light through stained glass
+
+> Open the Lightroom selection in Photoshop as a full-size 16-bit TIFF. Keep the window colors and highlights. I’ll paint the light on a new layer myself.
+
+To resume later, ask “Switch back to my layered Photoshop document. Preserve unsaved work and skip exporting another copy.” The agent needs to be able to identify that document. If only the export succeeds, check the file location.
+
+### Compare Lightroom versions
+
+> Show the saved original, first edit and latest edit side by side in your reply. Label them A, B and C. Tell me if any are missing.
+
+Compare 1–9 saved previews. Changes in external projects must be saved and imported separately to appear in Lightroom.
 
 ## Get started
 
@@ -151,8 +177,8 @@ https://github.com/ReefRuan/tonerelay-lightroom-mcp
 https://gitee.com/ReefRuan/tonerelay-lightroom-mcp
 
 Check the existing installation read-only first: install if absent; update an older installation to the target even if healthy; verify and reconnect an identical healthy version and commit without reinstalling. Do not silently downgrade a newer, development, or unverified build; report the difference. Only skip updating if I explicitly request client connection only or no upgrade.
-Verify public repository identity, resolve main through the official API or Git, and read INSTALL-PROMPT.en.md, FAQ.en.md, and INSTALL.en.md at the resolved commit completely. The resolved commit overrides older targets in bundled prompts. This request authorizes ordinary installation/update steps. Obtain complete source under the dedicated ToneRelay installation root and keep all components on that commit. After resolving GitHub main, a mirror must provide the same commit; if only Gitee is reachable initially, resolve its main and report that GitHub's latest state could not be verified.
-Preserve photos, Catalogs, data, effective configuration, access mode, bindings, other client entries, and locally modified Skills. Complete required authorization and real-client read-only acceptance; report running versions and anything unverified. Never replay a write with an unknown outcome.
+Verify public repository identity, resolve main through the official API or Git, and use INSTALL-PROMPT.en.md, FAQ.en.md, and INSTALL.en.md at that commit. Execute the full prompt once, consult the FAQ by symptom, and do not recurse into the README. The resolved commit overrides older targets in bundled prompts. This request authorizes ordinary installation/update steps. Obtain complete source under the dedicated ToneRelay installation root and keep all components on that commit. After resolving GitHub main, a mirror must provide the same commit; if only Gitee is reachable initially, resolve its main and report that GitHub's latest state could not be verified.
+Preserve photos, Catalogs, data, effective configuration, access mode, bindings, other client entries, and locally modified Skills. Continue through authorization and a read-only check in a new session of the same client. Only after verified success report the latest version and that a new conversation is ready. Otherwise report only the blocker and next step. Never replay a write with an unknown outcome.
 ```
 <!-- install-short-prompt:end -->
 

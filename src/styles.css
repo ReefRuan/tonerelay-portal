@@ -2448,20 +2448,6 @@ kbd {
   line-height: 1.65;
 }
 
-.agent-strip-heading .agent-benefits {
-  margin-top: 12px;
-  color: #aebac6;
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.agent-strip-heading .agent-comparison {
-  margin-top: 10px;
-  color: #aebac6;
-  font-size: 13px;
-  line-height: 1.65;
-}
-
 .agent-strip-heading strong { color: var(--blue); font-weight: 720; }
 
 .author-contact {
@@ -2726,6 +2712,8 @@ kbd {
 }
 .dialogue-answer > span { color: var(--blue); font: 10px var(--mono); padding-top: 4px; }
 .dialogue-answer p { margin: 0; color: #d5e0e9; font-size: 13px; line-height: 1.85; }
+.dialogue-answer-body { min-width: 0; overflow-wrap: anywhere; }
+.dialogue-answer-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .dialogue-answer-body p + p { margin-top: 0.85em; }
 .dialogue-answer a { color: #a7c9f5; text-underline-offset: 3px; }
 .dialogue-answer code { font-family: var(--mono); color: #b7d5fa; overflow-wrap: anywhere; }
@@ -2830,7 +2818,7 @@ kbd {
   .header-star-link small { display: none; }
   .experience-main { width: calc(100% - 24px); padding-top: 14px; }
   .agent-strip { padding: 22px 18px; }
-  .agent-strip-heading h1 { font-size: 25px; }
+  .agent-strip-heading h1 { font-size: 25px; text-wrap: balance; }
   .intro-cta { flex: 1 1 100%; min-height: 42px; }
   .intro-install-glow { flex: 1 1 100%; }
   .agent-list { flex-wrap: wrap; }
@@ -2845,7 +2833,6 @@ kbd {
   .values-section article { min-height: 0; padding: 34px 27px; }
   .values-section h3 { margin: 38px 0 28px; font-size: 32px; }
   .experience-prompt { margin-left: -4px; margin-right: -4px; }
-  .agent-strip-heading .agent-benefits { font-size: 12px; }
   .dialogue-list summary { grid-template-columns: 28px minmax(0, 1fr) 20px; gap: 10px; padding: 16px 13px; }
   .dialogue-answer { margin: 0 12px 12px 38px; padding: 15px; grid-template-columns: 1fr; gap: 8px; }
   .dialogue-answer > span { padding-top: 0; }
@@ -2912,17 +2899,13 @@ kbd {
 .workflow-section .experience-section-heading h2 { margin: 0 0 14px; font-size: clamp(40px, 4.7vw, 64px); }
 .workflow-section .experience-section-heading > p { max-width: 930px; color: #d2dde8; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.7; }
 .workflow-section .experience-section-heading > p + p { margin-top: 10px; }
-/* 典型用法（工作流区）：编号 mono 蓝 + 名称衬线 + 说明 muted + 例句 code。
-   四层均为 portal 既有 idiom（.eyebrow / .scene-body strong / FAQ code），无新色。 */
+/* Short sample prompts */
 .workflow-scene-entries { margin-bottom: 64px; }
 .scene-entries-label { display: block; margin-top: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; }
 .scene-entries { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; }
-.scene-entry { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-content: start; padding: 16px; border: 1px solid rgba(150, 174, 199, 0.22); background: rgba(21, 27, 33, 0.9); }
-.scene-no { font: 12px/1.7 var(--mono); letter-spacing: 0.04em; color: var(--blue); }
-.scene-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.scene-body strong { font: 400 17px/1.4 var(--serif); color: var(--ink); }
-.scene-desc { font-size: 13px; line-height: 1.5; color: #aebac6; }
-.scene-body code { font: 12px/1.6 var(--mono); color: #b7d5fa; letter-spacing: 0; overflow-wrap: anywhere; }
+.scene-entry { display: grid; gap: 6px; align-content: start; padding: 16px; border: 1px solid rgba(150, 174, 199, 0.22); background: rgba(21, 27, 33, 0.9); }
+.scene-entry strong { font: 400 17px/1.4 var(--serif); color: var(--ink); }
+.scene-entry code { font: 12px/1.6 var(--mono); color: #b7d5fa; letter-spacing: 0; overflow-wrap: anywhere; }
 .workflow-section > .workflow-figure:first-of-type { margin-bottom: 36px; }
 .workflow-figure { margin: 0 0 64px; }
 .workflow-caption { margin-bottom: 26px; }
@@ -2963,25 +2946,13 @@ kbd {
 .workflow-after .workflow-shot figcaption { border-color: #d5ddd4; background: #eef1eb; color: #4c6255; }
 .workflow-after .workflow-shot .window-dots i { background: #a9b8ae; }
 .workflow-shot-stack { display: flex; flex-direction: column; gap: 18px; }
-.workflow-next { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.workflow-next > span { color: #416250; font-size: 12px; }
-.workflow-next ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.workflow-next li { padding: 6px 11px; border: 1px solid #cfd8cc; border-radius: 999px; background: #f0f3ed; color: #45614f; font-size: 12px; line-height: 1.5; }
-.workflow-path { margin: auto 0 0; color: #b4c0ca; font-size: 12px; line-height: 1.7; }
-.workflow-after .workflow-path { color: #4e6757; }
 /* 03 group: both panels use the light palette, no dark/light contrast. */
 .workflow-figure-computer .workflow-before { background: var(--study-light); color: var(--study-light-ink); }
 .workflow-figure-computer .workflow-before > header > span { color: #416250; }
 .workflow-figure-computer .workflow-before .workflow-shot { border-color: #40574920; background: #f9faf7; }
 .workflow-figure-computer .workflow-before .workflow-shot figcaption { border-color: #d5ddd4; background: #eef1eb; color: #4c6255; }
 .workflow-figure-computer .workflow-before .workflow-shot .window-dots i { background: #a9b8ae; }
-.workflow-figure-computer .workflow-before .workflow-path { color: #4e6757; }
 .workflow-figure-computer .workflow-before + .workflow-after { border-top: 1px solid #d5ddd4; }
-.workflow-summary { padding: 22px 2px 0; display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; }
-.workflow-summary > p { max-width: 560px; margin: 0; color: #d1d8de; font-size: 13px; line-height: 1.8; }
-.workflow-summary ul { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; }
-.workflow-summary li { color: var(--muted); font-size: 12px; }
-.workflow-summary li > span { margin-right: 6px; color: var(--study-accent); }
 .workflow-source { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.7; }
 @media (min-width: 640px) and (max-width: 900px) {
   .scene-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2999,18 +2970,12 @@ kbd {
   .workflow-section .experience-section-heading { margin-bottom: 40px; }
   .workflow-figure { margin-bottom: 48px; }
   .workflow-board { border-radius: 16px; }
-  .workflow-summary ul { gap: 12px; }
 }
 
-/* Solo figure (03): one centered card with the real capture, and the manual /
-   computer-use way compressed into a contrast strip below it. */
-.workflow-figure-computer .workflow-board { grid-template-columns: minmax(0, 1fr); }
-.workflow-board.workflow-board-solo { grid-template-columns: minmax(0, 1fr); width: min(620px, 100%); margin: 0 auto; }
-.workflow-contrast { display: flex; align-items: center; gap: 14px; padding: 16px clamp(18px, 3vw, 36px) 18px; background: var(--study-bg); }
-.workflow-contrast-mark { flex-shrink: 0; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #46525d; border-radius: 50%; color: #8d99a3; font-size: 12px; line-height: 1; }
-.workflow-contrast-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.workflow-contrast-body strong { font-size: 13px; font-weight: 500; color: #b5c0c9; }
-.workflow-contrast-body span { color: #8d99a3; font-size: 12px; }
+@media (min-width: 768px) {
+  .workflow-figure-computer .workflow-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workflow-figure-computer .workflow-before + .workflow-after { border-top: 0; border-left: 1px solid #d5ddd4; }
+}
 @media (max-width: 639px) {
   .workflow-scene-entries { margin-bottom: 40px; }
   .scene-entries { grid-template-columns: 1fr; margin-top: 12px; }

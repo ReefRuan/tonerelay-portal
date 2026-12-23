@@ -3,15 +3,15 @@ import introductionEnglish from "../docs/experience-introduction.en.md?raw";
 import { useRef } from "react";
 import { getCardPrompts, type CardPromptId } from "./cardPrompts";
 import { useLanguage } from "./i18n";
+import { EditorExamples } from "./EditorExamples";
 import { McpToolsOverview } from "./McpToolsOverview";
 
 type Comparison = {
   number: string; label: string; title: string; description: string;
-  beforeLabel: string; beforeTitle: string; beforeFooter: string;
-  afterLabel: string; afterTitle: string; afterFooter: string;
-  takeaway: string; benefits: string[];
+  beforeLabel: string; beforeTitle: string;
+  afterLabel: string; afterTitle: string;
 };
-type SceneEntry = { no: string; name: string; desc: string; prompts: string[] };
+type SceneEntry = { name: string; prompt: string };
 type ShotCopy = { alt: string; caption: string };
 type Content = {
   note: string;
@@ -19,7 +19,7 @@ type Content = {
   shots: Record<"sliders" | "masks" | "landscape" | "refine" | "grid" | "compare" | "loupe" | "rating" | "color" | "mask", ShotCopy>;
   first: Comparison;
   batch: Comparison;
-  computer: Comparison & { followups: string[] };
+  computer: Comparison;
 };
 function readIntroduction(markdown: string) {
   const workflowPrelude = markdown.split("<!-- comparison-content:start -->")[0];
@@ -68,13 +68,9 @@ function SceneEntries({ entries }: { entries: SceneEntry[] }) {
     <span className="eyebrow scene-entries-label">{t("试着这样说", "Try saying this")}</span>
     <ol className="scene-entries" aria-label={t("典型用法示例", "Typical usage examples")}>
       {entries.map((scene) => (
-        <li className="scene-entry" key={scene.no}>
-          <span className="scene-no" aria-hidden="true">{scene.no}</span>
-          <div className="scene-body">
-            <strong>{scene.name}</strong>
-            {scene.desc && <span className="scene-desc">{scene.desc}</span>}
-            {scene.prompts.map((prompt) => <code key={prompt}>{prompt}</code>)}
-          </div>
+        <li className="scene-entry" key={scene.name}>
+          <strong>{scene.name}</strong>
+          <code>{scene.prompt}</code>
         </li>
       ))}
     </ol>
@@ -82,40 +78,44 @@ function SceneEntries({ entries }: { entries: SceneEntry[] }) {
 }
 
 type CopyPrompt = (value: string, message: string) => Promise<boolean>;
-const promptLabels: Record<"zh" | "en", Record<CardPromptId, string>> = {
+type ComparisonId = Extract<CardPromptId, "01" | "02" | `03-${string}`>;
+const promptLabels: Record<"zh" | "en", Record<ComparisonId, string>> = {
   zh: {
     "01": "对话修图",
     "02": "批量选片",
     "03-A": "主体蒙版细调",
     "03-B": "参考图调色",
+    "03-C": "逆光人像补光",
+    "03-D": "手绘局部光影",
   },
   en: {
     "01": "Conversational editing",
     "02": "Batch photo selection",
     "03-A": "Subject-mask refinement",
     "03-B": "Reference-based color grading",
+    "03-C": "Backlit portrait",
+    "03-D": "Brush local light",
   },
 };
 
-function ComparisonFigure({ item, children, variant = "", solo = false, promptIds, onCopyPrompt }: {
+function ComparisonFigure({ item, children, variant = "", promptIds, onCopyPrompt }: {
   item: Comparison;
   children?: React.ReactNode[];
   variant?: string;
-  solo?: boolean;
-  promptIds: CardPromptId[];
+  promptIds: ComparisonId[];
   onCopyPrompt?: CopyPrompt;
 }) {
   const { language, t } = useLanguage();
   const labels = promptLabels[language];
   const cardPrompts = getCardPrompts(language);
   const promptMenuRef = useRef<HTMLDetailsElement>(null);
-  const copyPrompt = (id: CardPromptId) => {
+  const copyPrompt = (id: ComparisonId) => {
     if (!onCopyPrompt) return;
     void onCopyPrompt(cardPrompts[id], t(`已复制「${labels[id]}」提问，发给 Agent 即可开始`, `Copied “${labels[id]}”. Send it to your Agent to get started.`));
     if (promptMenuRef.current) promptMenuRef.current.open = false;
   };
 
-  return <figure className={`workflow-figure ${variant ? `workflow-figure-${variant}` : ""}${solo ? " workflow-figure-solo" : ""}`} aria-labelledby={`workflow-${item.number}`}>
+  return <figure className={`workflow-figure ${variant ? `workflow-figure-${variant}` : ""}`} aria-labelledby={`workflow-${item.number}`}>
     <figcaption className="workflow-caption">
       <div className="workflow-index"><span>{item.number}</span>{item.label}</div>
       <h3 id={`workflow-${item.number}`}>{item.title}</h3>
@@ -129,23 +129,32 @@ function ComparisonFigure({ item, children, variant = "", solo = false, promptId
               {promptIds.map((id) => <button key={id} type="button" onClick={() => copyPrompt(id)} aria-label={t(`复制${labels[id]}提问`, `Copy ${labels[id]} prompt`)}>{labels[id]}</button>)}
             </div>
           </details>)}
+        {variant === "computer" && <small className="brush-method">{t(
+          "Agent 看图规划笔触，TRLR 沿路径自动补点，画出 Lightroom 原生蒙版。Agent 再根据预览微调。",
+          "Your agent plans the strokes. TRLR fills in the points along each path to paint a native Lightroom mask. Your agent can then refine it from the preview."
+        )}</small>}
       </div>
-    </figcaption>
-    {solo
-      ? <div className="workflow-board workflow-board-solo">
-        <div className="workflow-side workflow-after"><header><span><i className="status-dot" aria-hidden="true" />{item.afterLabel}</span><h4>{item.afterTitle}</h4></header>{children?.[0]}<p className="workflow-path">{item.afterFooter}</p></div>
-        <div className="workflow-contrast"><span className="workflow-contrast-mark" aria-hidden="true">×</span><div className="workflow-contrast-body"><strong>{item.beforeLabel} · {item.beforeTitle}</strong><span>{item.beforeFooter}</span></div></div>
-      </div>
-      : <div className="workflow-board">
-        <div className="workflow-side workflow-before"><header><span>{item.beforeLabel}</span><h4>{item.beforeTitle}</h4></header>{children?.[0]}<p className="workflow-path">{item.beforeFooter}</p></div>
-        <div className="workflow-side workflow-after"><header><span><i className="status-dot" aria-hidden="true" />{item.afterLabel}</span><h4>{item.afterTitle}</h4></header>{children?.[1]}<p className="workflow-path">{item.afterFooter}</p></div>
+      {variant === "computer" && <div className="brush-example">
+        <img src={`${import.meta.env.BASE_URL}experience/brush-mask.svg`} width={810} height={540}
+          alt={t("黑底上的灰白笔触勾出发束和肩线", "Soft gray brush strokes trace the hair and shoulders on black")} />
+        <span>{t("支持绘制高精度蒙版", "High-precision mask painting")}</span>
       </div>}
-    <div className="workflow-summary"><p>{item.takeaway}</p><ul>{item.benefits.map(benefit => <li key={benefit}><span aria-hidden="true">✓</span>{benefit}</li>)}</ul></div>
+    </figcaption>
+    <div className="workflow-board">
+      <div className="workflow-side workflow-before">
+        <header><span>{item.beforeLabel}</span><h4>{item.beforeTitle}</h4></header>
+        {children?.[0]}
+      </div>
+      <div className="workflow-side workflow-after">
+        <header><span><i className="status-dot" aria-hidden="true" />{item.afterLabel}</span><h4>{item.afterTitle}</h4></header>
+        {children?.[1]}
+      </div>
+    </div>
   </figure>;
 }
 
 export function WorkflowComparisons({ onCopyPrompt }: { onCopyPrompt?: CopyPrompt } = {}) {
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
   const { heading, paragraphs, copy } = contentByLanguage[language];
   return <section className="workflow-section" aria-labelledby="workflow-title">
     <header className="experience-section-heading"><h2 id="workflow-title">{heading}</h2>{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</header>
@@ -158,7 +167,6 @@ export function WorkflowComparisons({ onCopyPrompt }: { onCopyPrompt?: CopyPromp
       <Shot key="refine" src={shotRefine} alt={copy.shots.refine.alt} caption={copy.shots.refine.caption} width={1312} height={1690} />,
     ]}</ComparisonFigure>
     <SceneEntries entries={copy.sceneEntries} />
-    <McpToolsOverview />
     <ComparisonFigure item={copy.batch} variant="batch" promptIds={["02"]} onCopyPrompt={onCopyPrompt}>{[
       <div className="workflow-shot-stack" key="lightroom-select">
         <Shot src={shotGrid} alt={copy.shots.grid.alt} caption={copy.shots.grid.caption} width={2200} height={1201} />
@@ -167,13 +175,14 @@ export function WorkflowComparisons({ onCopyPrompt }: { onCopyPrompt?: CopyPromp
       </div>,
       <Shot key="rating" src={shotRating} alt={copy.shots.rating.alt} caption={copy.shots.rating.caption} width={1570} height={1770} />,
     ]}</ComparisonFigure>
-    <ComparisonFigure item={copy.computer} variant="computer" promptIds={["03-A", "03-B"]} onCopyPrompt={onCopyPrompt}>{[
-      <div className="workflow-shot-stack" key="mask">
-        <Shot src={shotMask} alt={copy.shots.mask.alt} caption={copy.shots.mask.caption} width={1346} height={1307} />
-        <div className="workflow-next"><span>{t("还可以接着说", "You can keep going")}</span><ul>{copy.computer.followups.map((followup) => <li key={followup}>{followup}</li>)}</ul></div>
-      </div>,
-      <Shot key="color" src={shotColor} alt={copy.shots.color.alt} caption={copy.shots.color.caption} width={989} height={1194} />,
-    ]}</ComparisonFigure>
+    <div id="masks" className="workflow-anchor" tabIndex={-1}>
+      <ComparisonFigure item={copy.computer} variant="computer" promptIds={["03-D", "03-A", "03-C", "03-B"]} onCopyPrompt={onCopyPrompt}>{[
+        <Shot key="mask" src={shotMask} alt={copy.shots.mask.alt} caption={copy.shots.mask.caption} width={1346} height={1307} />,
+        <Shot key="color" src={shotColor} alt={copy.shots.color.alt} caption={copy.shots.color.caption} width={989} height={1194} />,
+      ]}</ComparisonFigure>
+    </div>
+    <EditorExamples onCopyPrompt={onCopyPrompt} />
+    <McpToolsOverview />
     <div className="workflow-source"><span>{copy.note}</span></div>
   </section>;
 }

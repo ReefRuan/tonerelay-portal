@@ -36,9 +36,9 @@ describe("inline MCP tool directory", () => {
     }
   });
 
-  it("renders a native open disclosure with text tools rather than a page or image", () => {
+  it("renders a collapsed disclosure with text tools rather than a page or image", () => {
     const html = renderToStaticMarkup(<McpToolsOverview />);
-    expect(html).toContain('<details class="workflow-tools-overview" open=""><summary');
+    expect(html).toContain('<details class="workflow-tools-overview"><summary');
     expect(html).toContain("MCP 工具一览");
     expect(html.match(/<code>trlr_/g)).toHaveLength(toolSnapshot.tools.length);
     expect(html).not.toMatch(/<iframe|<img|href=|target=/);

@@ -28,7 +28,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (next === "en") url.searchParams.set("lang", "en");
     else url.searchParams.delete("lang");
     window.history.replaceState({}, "", url);
+    // Translated content above a linked example can shift by more than a screen.
+    const anchor = document.getElementById(url.hash.slice(1));
+    const rect = anchor?.getBoundingClientRect();
     updateLanguage(next);
+    if (anchor && rect && rect.top < window.innerHeight / 2 && rect.bottom > window.innerHeight / 2) {
+      window.requestAnimationFrame(() => {
+        if (anchor.isConnected && window.location.hash === url.hash) {
+          window.scrollBy(0, anchor.getBoundingClientRect().top - rect.top);
+        }
+      });
+    }
   }, []);
 
   useEffect(() => {

@@ -89,18 +89,19 @@ describe("installation copy payload", () => {
     expect(getInstallPrompt("en")).toContain("## Already installed? How do I update to the latest code?");
     const html = renderToStaticMarkup(createElement(Documents));
     expect(html).toContain("复制安装与更新提示词");
-    expect(html).toContain("执行时查询最新提交");
+    expect(html).toContain("分支的最新提交");
     expect(html).toContain(`<code>${installTarget.branch}</code>`);
     expect(html).toContain(`/blob/${installTarget.branch}/INSTALL.md`);
   });
 
   it("shows the concise tool introduction without a separate installation section", () => {
     const html = renderToStaticMarkup(createElement(Documents));
-    expect(html).toContain("扩展 Agent 操作 Lightroom 的能力");
-    expect(html).toContain("<strong>50+ MCP 工具</strong>");
-    expect(html).toContain("<strong>XMP 显影参数透传与回读</strong>");
-    expect(html).toContain("相比让 Agent 对着 Lightroom 截图找按钮");
-    expect(html).toContain("ToneRelay 是连接 Agent 和 Lightroom Classic 的");
+    expect(html).toContain('<h1 id="agent-strip-title">让 Agent 在 Lightroom 里选片、调色</h1>');
+    expect(html).toContain("直接在聊天里看结果");
+    expect(html).not.toContain("agent-comparison");
+    expect(html).toContain('href="#masks"');
+    expect(html).toContain('href="#editors"');
+    expect(html).toContain("ToneRelay 在本机连接 Agent 和 Lightroom Classic");
     expect(html).toContain("<div class=\"dialogue-answer-body\">");
     expect(html).not.toContain("安装介绍");
     expect(html).toContain('href="./contact.html"');
@@ -147,5 +148,40 @@ describe("installation copy payload", () => {
     expect(html).toContain('width="750" height="1110"');
     expect(html).toContain('aria-label="关闭二维码"');
     expect(html).toContain('https://www.workbuddy.cn/events/invite?inviteCode=rozclpaflg2w');
+  });
+});
+
+describe("one-shot install and update acceptance", () => {
+  it("keeps the execution path compact and separates historical builds from the chosen target", () => {
+    for (const document of [installDocument, installDocumentEn]) {
+      expect(document).not.toMatch(/\b\d+\.\d+\.\d+\.\d+\b/);
+      expect(document.length).toBeLessThan(6000);
+      for (const term of ["trlr_health", "trlr_get_current_selection", "tonerelay_bootstrap_macos.py", "tonerelay_bootstrap.py", "DSH_HOME"]) {
+        expect(document).toContain(term);
+      }
+    }
+    expect(installDocument).toContain("同版本号但提交落后也要升级");
+    expect(installDocument).toContain("已核验官方最新且新会话通过时");
+    expect(installDocumentEn).toContain("Only after verifying official freshness and new-session readiness");
+  });
+
+  it("renders the DSH patch with YAML nesting intact", () => {
+    const html = renderToStaticMarkup(createElement(Documents));
+    expect(html).toContain("<pre style=");
+    expect(html).toContain("<code>- insert:\n    - id: mcp-tonerelay");
+    expect(html).not.toContain("```yaml");
+  });
+
+  it("keeps troubleshooting portable and attached exactly once", () => {
+    for (const language of ["zh", "en"] as const) {
+      const payload = getInstallPrompt(language);
+      for (const term of ["@deepseek-ai/dsh-mcp-client", "current_catalog_action", "macOS", "Windows", "app.asar", "mcp_server"]) {
+        expect(payload).toContain(term);
+      }
+      expect(payload.match(/^- insert:$/gm)).toHaveLength(1);
+      expect(payload).toContain("maxInstructionBytes: 131072");
+      expect(payload).not.toMatch(/^\s*maxInstructionBytes:/m);
+      expect(payload).toContain("mcp__tonerelay-lightroom__trlr_health");
+    }
   });
 });
