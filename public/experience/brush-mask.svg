@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="540" viewBox="146 143 810 540">
+  <title>High-precision mask painting</title>
+  <defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <rect x="146" y="143" width="810" height="540" fill="#000"/>
+  <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
+    <path stroke-width="23" opacity=".65" d="M496 200 Q430 226 430 320 Q430 390 464 439"/>
+    <path stroke-width="16" opacity=".54" d="M433 392 C434 490 470 529 401 580 Q367 606 362 629"/>
+    <path stroke-width="21" opacity=".54" d="M524 193 C577 175 651 226 666 339"/>
+    <path stroke-width="11" opacity=".42" d="M594 230 Q624 276 631 334"/>
+    <path stroke-width="15" opacity=".63" d="M681 363 Q689 433 661 510"/>
+    <path stroke-width="23" opacity=".56" d="M704 555 Q754 568 741 642"/>
+    <path stroke-width="16" opacity=".48" d="M394 626 Q431 610 475 597"/>
+  </g>
+</svg>

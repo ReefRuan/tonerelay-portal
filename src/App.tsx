@@ -406,12 +406,24 @@ export default function App() {
   }, [presets]);
 
   useEffect(() => {
+    const scrollToFeature = () => {
+      const id = window.location.hash.slice(1);
+      if (id !== "masks" && id !== "editors") return false;
+      window.requestAnimationFrame(() => {
+        if (window.location.hash !== "#" + id) return;
+        const section = document.getElementById(id);
+        section?.focus({ preventScroll: true });
+        section?.scrollIntoView({ block: "start" });
+      });
+      return true;
+    };
+    scrollToFeature();
     const onHashChange = () => {
       const nextPage = pageFromHash();
       setPage(nextPage);
       setDetailOpen(false);
       setDockMode("collapsed");
-      window.scrollTo({ top: 0, behavior: "auto" });
+      if (!scrollToFeature()) window.scrollTo({ top: 0, behavior: "auto" });
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);

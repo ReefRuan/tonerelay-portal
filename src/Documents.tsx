@@ -34,9 +34,9 @@ export const ARTICLE_URL = "";
 export const INSTALL_PROMPT = installPrompt.trim();
 export const UNINSTALL_PROMPT = uninstallPrompt.trim();
 function readHero(markdown: string) {
-  const match = markdown.match(/^### ([^\r\n]+)\r?\n\r?\n([^\r\n]+)\r?\n\r?\n([^\r\n]+)\r?\n\r?\n([^\r\n]+)/m);
+  const match = markdown.match(/^### ([^\r\n]+)\r?\n\r?\n([^\r\n]+)/m);
   if (!match) throw new Error("An experience introduction is missing its tool introduction");
-  return { title: match[1], introduction: match[2], capabilities: match[3], comparison: match[4] };
+  return { title: match[1], introduction: match[2] };
 }
 const heroByLanguage = {
   zh: readHero(experienceIntroduction),
@@ -213,9 +213,11 @@ function AgentStrip({ onExplain, onCopyInstall }: {
           <span className="eyebrow">{t("工具介绍", "Tool introduction")}</span>
           <h1 id="agent-strip-title">{hero.title}</h1>
           <p className="agent-intro">{inlineMarkdown(hero.introduction)}</p>
-          <p className="agent-benefits">{inlineMarkdown(hero.capabilities)}</p>
-          <p className="agent-comparison">{inlineMarkdown(hero.comparison)}</p>
 
+          <nav className="feature-shortcuts" aria-label={t("修图功能", "Editing features")}>
+            <a href="#masks">{t("让 Agent 画蒙版", "Paint masks with your agent")} <span aria-hidden="true">↓</span></a>
+            <a href="#editors">{t("接入 Photoshop 和 PhotoCraft", "Photoshop & PhotoCraft integration")} <span aria-hidden="true">↓</span></a>
+          </nav>
           <div className="intro-cta-row">
             <span className="intro-install-glow">
               <button type="button" className="intro-cta is-primary" onClick={onCopyInstall} disabled={!onCopyInstall}>
@@ -283,7 +285,12 @@ function DialogueSection({ onCopyUninstall }: { onCopyUninstall?: () => Promise<
               <span className="dialogue-toggle" aria-hidden="true">＋</span>
             </summary>
             <div className="dialogue-answer"><span>{t("回答", "Answer")}</span><div className="dialogue-answer-body">
-              {item.answer.split(/\r?\n\r?\n/).filter(Boolean).map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{inlineMarkdown(paragraph)}</p>)}
+              {item.answer.split(/\r?\n\r?\n/).filter(Boolean).map((paragraph, paragraphIndex) => {
+                const yaml = paragraph.match(/^```yaml\r?\n([\s\S]*?)\r?\n```$/);
+                return yaml
+                  ? <pre key={paragraphIndex} style={{ overflowX: "auto", maxWidth: "100%" }}><code>{yaml[1]}</code></pre>
+                  : <p key={paragraphIndex}>{inlineMarkdown(paragraph)}</p>;
+              })}
             </div></div>
           </details>
         ))}
@@ -297,17 +304,14 @@ function InstallationCallout({ onCopyInstall }: { onCopyInstall?: () => void }) 
   const suffix = language === "en" ? ".en" : "";
   return <section className="installation-callout" id="installation" aria-labelledby="installation-title">
     <span className="eyebrow">{t("开始使用", "Get started")}</span>
-    <h2 id="installation-title">{t("让 Agent 安装或更新，接着开始修图。", "Let your Agent install or update, then start editing.")}</h2>
-    <p>{t("复制完整提示词和 FAQ 给 Agent。每次执行都查询官方 main 的最新代码；已是相同提交且健康时核验复用。", "Copy the complete prompt and FAQ to your Agent. Each execution resolves the latest official main code; an identical healthy commit is verified and reused.")}</p>
-    <p>{t("更新来源", "Update source")}：{t("官方 MCP 仓库", "Official MCP repository")} · <code>{installTarget.branch}</code> · {t("执行时查询最新提交", "Resolve the latest commit at execution")}</p>
-    <p>{t("0.8.1.0 支持按副本 UUID 设置写入保护。多轮精修接着同一张工作副本，仍可在对话里查看预览和成片。", "In 0.8.1.0, you can set write protection by copy UUID. Refine the same working copy over multiple turns and see previews and final results in chat.")}</p>
+    <h2 id="installation-title">{t("安装或更新 ToneRelay", "Install or update ToneRelay")}</h2>
+    <p>{t("把提示词发给 Agent。它会检查官方仓库 ", "Send the prompt to your agent. It checks the official ")}<code>{installTarget.branch}</code>{t(" 分支的最新提交，按需安装或更新，再验证 Lightroom 的连接和权限。", " branch for updates, installs as needed and verifies Lightroom access.")}</p>
     <div className="installation-callout-actions">
       <button type="button" className="intro-cta is-primary" onClick={onCopyInstall} disabled={!onCopyInstall}><Icon name="copy" />{t("复制安装与更新提示词", "Copy install/update prompt")}</button>
       <a className="intro-cta is-quiet" href={`https://github.com/ReefRuan/tonerelay-portal/blob/main/docs/install-prompt${suffix}.md`} target="_blank" rel="noreferrer">{t("在 GitHub 查看并复制全文", "Read and copy the full prompt on GitHub")}<Icon name="external" /></a>
       <a className="intro-cta is-quiet" href={`https://gitee.com/ReefRuan/tonerelay-portal/blob/main/docs/install-prompt${suffix}.md`} target="_blank" rel="noreferrer">{t("Gitee 备用提示词全文", "Full prompt on Gitee")}<Icon name="external" /></a>
       <a className="intro-cta is-quiet" href={`${installTarget.repository}/blob/${installTarget.branch}/INSTALL${suffix}.md`} target="_blank" rel="noreferrer">{t("安装步骤与要求", "Installation steps and requirements")}<Icon name="external" /></a>
     </div>
-    <p>{t("复制提示词不等于完成安装；请让 Agent 核对版本、权限与连接状态。", "Copying the prompt does not complete installation. Ask your Agent to verify the version, permissions, and connection.")}</p>
   </section>;
 }
 
